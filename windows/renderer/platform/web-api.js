@@ -36,14 +36,18 @@ function storedModel() {
 }
 
 // One request/answer channel to a module worker.
-function workerChannel(url) {
+function workerChannel(url, { onProgress, idleTimeout = 0 } = {}) {
   let worker = null, next = 0;
   const pending = new Map();
   const fail = (error) => {
-    for (const p of pending.values()) p.reject(error);
+    for (const p of pending.values()) { clearTimeout(p.timer); p.reject(error); }
     pending.clear();
     worker?.terminate();
     worker = null;
+  };
+  const arm = (p) => {
+    clearTimeout(p.timer);
+    if (idleTimeout) p.timer = setTimeout(() => fail(new Error('The connectome loader stopped responding. Please check your connection and retry.')), idleTimeout);
   };
   return {
     call(method, ...args) {
@@ -52,15 +56,21 @@ function workerChannel(url) {
         worker.onmessage = ({ data }) => {
           const p = pending.get(data.id);
           if (!p) return;
+          if (data.progress) { arm(p); onProgress?.(data.progress); return; }
+          clearTimeout(p.timer);
           pending.delete(data.id);
           if (data.error) p.reject(new Error(data.error)); else p.resolve(data.result);
         };
-        worker.onerror = (e) => fail(new Error(e.message || 'worker failed'));
+        worker.onerror = (e) => fail(new Error(e.message || 'The data worker failed to start'));
+        worker.onmessageerror = () => fail(new Error('The data worker response could not be read'));
       }
       const id = ++next;
       return new Promise((resolve, reject) => {
-        pending.set(id, { resolve, reject });
-        worker.postMessage({ id, method, args });
+        const p = { resolve, reject, timer: null };
+        pending.set(id, p);
+        arm(p);
+        try { worker.postMessage({ id, method, args }); }
+        catch (error) { clearTimeout(p.timer); pending.delete(id); reject(error); }
       });
     },
     close() { fail(new Error('closed')); },
@@ -136,8 +146,8 @@ export function createWebApi() {
       plugin('Filesystem')?.rmdir?.({ path: 'exports', directory: 'CACHE', recursive: true })?.catch?.(() => {});
     },
 
-    async getBrainDataText() {
-      const loader = workerChannel(new URL('./web-data-worker.js', import.meta.url));
+    async getBrainDataText(onProgress) {
+      const loader = workerChannel(new URL('./web-data-worker.js', import.meta.url), { onProgress, idleTimeout: 110000 });
       try {
         const result = await loader.call('load', storedModel());
         models = { available: result.available, current: result.model };

@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { assembleBrainData, availableModels } from '../src/data-core.js';
 import { loadBrainData } from '../src/data.js';
 import { sha256Hex } from '../src/sha256.js';
+import { testWebLoader } from './web-loader-test.mjs';
 
 const WIN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'neurocause-web-'));
@@ -53,7 +54,7 @@ try {
   assert.match(index, /Content-Security-Policy" content="default-src 'none'; script-src 'self';/);
   assert.match(index, /connect-src 'self'/, 'the page may load nothing from elsewhere');
   assert.match(index, /viewport-fit=cover/);
-  for (const ref of ['renderer/app.js', 'renderer/neurofly.css', 'renderer/sim-worker.js', 'renderer/lab-worker.js',
+  for (const ref of ['renderer/platform/web-bootstrap.js', 'renderer/app.js', 'renderer/neurofly.css', 'renderer/sim-worker.js', 'renderer/lab-worker.js',
     'renderer/platform/web-data-worker.js', 'renderer/platform/web-specimen-worker.js', 'node_modules/three/build/three.module.js',
     'webview-update.html', 'assets/brand/neurocause-symbol.svg']) {
     assert.ok(fs.existsSync(path.join(OUT, ref)), `${ref} ships`);
@@ -69,6 +70,7 @@ try {
   for (const [rel, size] of Object.entries(atlas)) assert.equal(fs.statSync(path.join(anatomy, rel)).size, size, `connectomes/${rel}`);
   for (const rel of Object.keys(atlas)) assert.ok(!/hemibrain|l1em/.test(rel), `${rel} is export-ignored and must not ship`);
 
+  await testWebLoader(OUT);
   console.log(`web build complete: ${Object.keys(manifest).length} data files, ${Object.keys(atlas).length} anatomy files, ${licences.length} licence texts`);
 } finally {
   fs.rmSync(OUT, { recursive: true, force: true });

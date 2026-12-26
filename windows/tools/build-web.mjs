@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url';
 const WIN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = path.resolve(WIN, '..');
 const OUT = path.resolve(process.argv[2] ?? path.join(REPO, 'mobile', 'www'));
-const ENTRIES = ['renderer/app.js', 'renderer/sim-worker.js', 'renderer/lab-worker.js',
+const ENTRIES = ['renderer/platform/web-bootstrap.js', 'renderer/app.js', 'renderer/sim-worker.js', 'renderer/lab-worker.js',
   'renderer/platform/web-data-worker.js', 'renderer/platform/web-specimen-worker.js'];
 
 const rel = (abs) => path.relative(WIN, abs).split(path.sep).join('/');
@@ -128,9 +128,10 @@ const csp = "default-src 'none'; script-src 'self'; worker-src 'self'; connect-s
 const index = html
   .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, `<meta http-equiv="Content-Security-Policy" content="${csp}">`)
   .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">\n<meta name="theme-color" content="#080C0D">\n<meta name="color-scheme" content="dark">\n<meta name="format-detection" content="telephone=no">')
+  .replace('Loading the connectome…</div>', 'Starting NeuroCause…</div>')
   .replace('href="./neurofly.css"', 'href="./renderer/neurofly.css"')
-  .replace('src="./app.js"', 'src="./renderer/app.js"');
-if (!index.includes('./renderer/app.js') || !index.includes('./renderer/neurofly.css') || !index.includes(csp)) {
+  .replace('src="./app.js"', 'src="./renderer/platform/web-bootstrap.js"');
+if (!index.includes('./renderer/platform/web-bootstrap.js') || !index.includes('./renderer/neurofly.css') || !index.includes(csp)) {
   console.error('renderer/app.html changed shape; update build-web.mjs');
   process.exit(1);
 }

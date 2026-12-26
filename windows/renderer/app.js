@@ -38,10 +38,20 @@ if (wantsMobileLayout()) document.body.classList.add('mobile');
 const minArena = () => (document.body.classList.contains('mobile') ? MOBILE_MIN_ARENA : 0);
 const bootLine = document.getElementById('bootLine');
 const bootBar = document.getElementById('bootBar');
-const boot = (text, fraction) => { bootLine.textContent = t(text); bootBar.style.width = `${Math.round(fraction * 100)}%`; };
+const boot = (text, fraction, vars) => { bootLine.textContent = t(text, vars); bootBar.style.width = `${Math.round(fraction * 100)}%`; };
 // A start that cannot go on says why on the boot screen, instead of a bar
 // that stops moving.
-const bootFailed = (text) => { boot(text, 1); document.getElementById('boot').classList.add('failed'); };
+const bootFailed = (text) => {
+  boot(text, 1);
+  const overlay = document.getElementById('boot');
+  overlay.classList.add('failed');
+  if (!document.getElementById('bootRetry')) {
+    const retry = document.createElement('button');
+    retry.id = 'bootRetry'; retry.type = 'button'; retry.className = 'btn primary';
+    retry.textContent = t('Retry'); retry.addEventListener('click', () => location.reload());
+    overlay.append(retry);
+  }
+};
 // Both 3D views need WebGL 2 (three.js); some old phones only have WebGL 1.
 function hasWebGL2() {
   try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
@@ -112,7 +122,17 @@ const panels = [livePanel, stimulatePanel, circuitPanel, experimentsPanel, senti
   boot('Loading the connectome…', 0.08);
   // As text: one string crosses into the page and on to both workers, each of
   // which parses its own copy (main.js 'brain-data-text').
-  const dataText = api.getBrainDataText ? await api.getBrainDataText() : null;
+  const onDownload = ({ phase, loaded, total }) => {
+    if (phase === 'manifest') boot('Loading the connectome manifest…', 0.09);
+    else if (phase === 'retry') bootLine.textContent = t('Retrying a connectome download…');
+    else if (phase === 'assemble') boot('Verifying and assembling the connectome…', 0.32);
+    else if (phase === 'download' && total > 0) {
+      const percent = Math.round(100 * loaded / total);
+      boot('Loading the connectome… {percent}% ({loaded} / {total} MB)', 0.1 + 0.21 * loaded / total,
+        { percent, loaded: (loaded / 1e6).toFixed(1), total: (total / 1e6).toFixed(1) });
+    }
+  };
+  const dataText = api.getBrainDataText ? await (window.flyAPI ? api.getBrainDataText() : api.getBrainDataText(onDownload)) : null;
   const data = dataText ? JSON.parse(dataText) : await api.getBrainData();
   ctx.dataText = dataText;
   mark('data');

@@ -5,6 +5,11 @@ export const DE = {
   'Habitat': 'Habitat',
   // ---- boot, shell, help ----
   'Loading the connectome…': 'Konnektom wird geladen …',
+  'Retry': 'Erneut versuchen',
+  'Loading the connectome manifest…': 'Konnektom-Manifest wird geladen …',
+  'Retrying a connectome download…': 'Konnektom-Download wird erneut versucht …',
+  'Verifying and assembling the connectome…': 'Konnektom wird überprüft und zusammengesetzt …',
+  'Loading the connectome… {percent}% ({loaded} / {total} MB)': 'Konnektom wird geladen … {percent}% ({loaded} / {total} MB)',
   'Starting the simulation on its own core…': 'Simulation startet auf eigenem Prozessorkern …',
   'Building the terrarium and the brain view…': 'Terrarium und Gehirnansicht werden aufgebaut …',
   'Preparing the graphics…': 'Grafik wird vorbereitet …',
