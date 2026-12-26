@@ -18,12 +18,12 @@ const LINK_HOSTS = ['doi.org', 'pubmed.ncbi.nlm.nih.gov', 'www.nature.com', 'eli
   'flybase.org', 'zenodo.org'];
 // Exports keep Electron's file names (save-io.js) and size limits.
 const EXPORTS = {
-  saveRecording: { stem: 'neurocause', extension: 'csv', type: 'text/csv', maxBytes: 64 * 1024 * 1024 },
-  saveExperiment: { stem: 'neurocause-experiment', extension: 'json', type: 'application/json', maxBytes: 64 * 1024 * 1024 },
-  saveLearningRecord: { stem: 'neurocause-learning', extension: 'csv', type: 'text/csv', maxBytes: 64 * 1024 * 1024 },
-  saveManifest: { stem: 'neurocause-manifest', extension: 'json', type: 'application/json', maxBytes: 1024 * 1024 },
-  saveSnapshot: { stem: 'neurocause', extension: 'png', type: 'image/png' },
-  savePhoto: { stem: 'neurocause-habitat', extension: 'png', type: 'image/png', maxBytes: 16 * 1024 * 1024 },
+  saveRecording: { stem: 'neurofly', extension: 'csv', type: 'text/csv', maxBytes: 64 * 1024 * 1024 },
+  saveExperiment: { stem: 'neurofly-experiment', extension: 'json', type: 'application/json', maxBytes: 64 * 1024 * 1024 },
+  saveLearningRecord: { stem: 'neurofly-learning', extension: 'csv', type: 'text/csv', maxBytes: 64 * 1024 * 1024 },
+  saveManifest: { stem: 'neurofly-manifest', extension: 'json', type: 'application/json', maxBytes: 1024 * 1024 },
+  saveSnapshot: { stem: 'neurofly', extension: 'png', type: 'image/png' },
+  savePhoto: { stem: 'neurofly-habitat', extension: 'png', type: 'image/png', maxBytes: 16 * 1024 * 1024 },
 };
 
 // Capacitor's native plugins, when the page runs inside the Android app.

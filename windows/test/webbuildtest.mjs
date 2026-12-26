@@ -54,9 +54,20 @@ try {
   assert.match(index, /Content-Security-Policy" content="default-src 'none'; script-src 'self';/);
   assert.match(index, /connect-src 'self'/, 'the page may load nothing from elsewhere');
   assert.match(index, /viewport-fit=cover/);
+  assert.match(index, /<title>NeuroFly<\/title>/);
+  assert.match(index, /rel="icon"[^>]+href="\.\/assets\/brand\/neurofly-symbol\.svg"/);
+  assert.match(index, /rel="icon"[^>]+href="\.\/assets\/brand\/favicon-32\.png"/);
+  assert.match(index, /aria-label="NeuroFly"/);
+  assert.doesNotMatch(index, /NeuroCause/);
+  const css = fs.readFileSync(path.join(OUT, 'renderer/neurofly.css'), 'utf8');
+  assert.match(css, /\.\.\/assets\/brand\/neurofly-logo\.svg/);
+  assert.match(css, /\.\.\/assets\/brand\/neurofly-symbol\.svg/);
+  assert.doesNotMatch(css, /neurocause-(?:logo|symbol)\.svg/);
+  assert.match(fs.readFileSync(path.join(OUT, 'licenses/LICENSE.txt'), 'utf8'), /Required Notice: Copyright 2026 NeuroCause/);
   for (const ref of ['renderer/platform/web-bootstrap.js', 'renderer/app.js', 'renderer/neurofly.css', 'renderer/sim-worker.js', 'renderer/lab-worker.js',
     'renderer/platform/web-data-worker.js', 'renderer/platform/web-specimen-worker.js', 'node_modules/three/build/three.module.js',
-    'webview-update.html', 'assets/brand/neurocause-symbol.svg']) {
+    'webview-update.html', 'assets/brand/neurofly-symbol.svg', 'assets/brand/neurofly-logo.svg',
+    'assets/brand/neurofly-logo.png', 'assets/brand/neurofly-icon.png', 'assets/brand/favicon-32.png', 'favicon.ico']) {
     assert.ok(fs.existsSync(path.join(OUT, ref)), `${ref} ships`);
   }
   const licences = JSON.parse(fs.readFileSync(path.join(OUT, 'licenses', 'index.json'), 'utf8')).files;

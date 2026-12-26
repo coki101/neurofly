@@ -75,8 +75,8 @@ function createWindow() {
     height: H,
     minWidth: 1100,
     minHeight: 660,
-    title: 'NeuroCause',
-    icon: join(APP_DIR, 'assets', 'brand', 'neurocause-app-icon.ico'),
+    title: 'NeuroFly',
+    icon: join(APP_DIR, 'assets', 'brand', 'neurofly-app-icon.ico'),
     backgroundColor: '#0b100f',
     autoHideMenuBar: true,
     webPreferences: {
@@ -146,7 +146,7 @@ function buildTrayMenu() {
     refreshTray();
   };
   return Menu.buildFromTemplate([
-    { label: 'NeuroCause', enabled: false },
+    { label: 'NeuroFly', enabled: false },
     { label: dataInfo, enabled: false },
     { type: 'separator' },
     { label: paused ? tr('Resume', 'Fortsetzen') : tr('Pause', 'Pause'), click: togglePause },
@@ -237,8 +237,8 @@ app.whenReady().then(() => {
     win.hide();
   });
 
-  tray = new Tray(nativeImage.createFromPath(join(APP_DIR, 'assets', 'brand', 'tray-32.png')));
-  tray.setToolTip('NeuroCause');
+  tray = new Tray(nativeImage.createFromPath(join(APP_DIR, 'assets', 'brand', 'favicon-32.png')));
+  tray.setToolTip('NeuroFly');
   tray.on('click', () => {
     if (!win) return;
     if (win.isVisible()) win.hide(); else win.show();

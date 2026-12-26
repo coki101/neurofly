@@ -19,3 +19,9 @@ node windows/tools/serve-web.mjs
 ```
 
 Render: Static Site, rama `main`, directorio de publicación `mobile/www`; no requiere GitHub Actions ni servidor de pago.
+
+## Identidad NeuroFly — 26 de diciembre de 2026
+
+- Nueva marca visible: NeuroFly. Logotipo original vectorial en formato horizontal, símbolo NF, PNG transparente, favicon PNG de 32 px e ICO multirresolución (16–256 px). Los archivos nuevos están en `windows/assets/brand/` y se publican con el build web.
+- Se actualizaron título, metadatos de pestaña, cabecera, inicio, móvil, diálogo de términos, exportaciones, marcas de fotografías y recursos de escritorio. Los identificadores internos de almacenamiento se conservan para no perder preferencias y partidas. Los textos legales, licencias, autores, datos y sus avisos de atribución se mantienen intactos.
+- Validación: `npm --prefix windows run webtest`, `npm --prefix windows run web:build`, `node windows/tools/check-i18n.mjs --strict`, `node windows/test/saveiotest.js` (11 comprobaciones). Los tests confirman título, enlaces de iconos, nuevos recursos y conservación del aviso de copyright original. El PNG se revisó visualmente a 32 px y el logo en tamaño completo; no se realizó prueba gráfica integral de Electron ni empaquetado Windows en este entorno.

@@ -1,4 +1,7 @@
-<h1 align="center">NeuroCause</h1>
+<p align="center"><img src="windows/assets/brand/neurofly-logo.svg" width="432" alt="NeuroFly"></p>
+<h1 align="center">NeuroFly</h1>
+
+**NeuroFly** is an independent, non-commercial fork of [NeuroCause](https://github.com/neuroflyapp/neurofly). Try the browser build at [neurofly.onrender.com](https://neurofly.onrender.com). The original research, software terms, copyright notice, code licence and neural data licences are retained. The name, NF visual identity and web deployment are fork-specific; this is not an official NeuroCause release.
 
 <p align="center">
 In-silico experiments on measured nervous systems. NeuroCause turns published
@@ -69,9 +72,9 @@ Birch et al. (2021) and says which of them the model does not contain at all.
 findings the model does **not** reproduce, the verification suite, and a
 corrections log of claims that were measured and then had to be withdrawn.
 
-## Download
+## Original upstream downloads
 
-Both builds are on the [releases page](https://github.com/neuroflyapp/neurofly/releases/latest)
+The official NeuroCause builds are on the [releases page](https://github.com/neuroflyapp/neurofly/releases/latest)
 and at [neuro-cause.com](https://neuro-cause.com/#get), each with its SHA-256:
 
 - **Windows 10 and 11 (64-bit):** a portable ZIP. Unzip it anywhere and start

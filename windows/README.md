@@ -1,4 +1,6 @@
-# NeuroCause for Windows
+# NeuroFly for Windows
+
+This non-commercial fork retains the original NeuroCause scientific implementation and required attribution.
 
 Release 2.5.0. A 3D fruit fly in her own terrarium, driven by a 1 kHz
 leaky-integrate-and-fire **model** over measured FlyWire FAFB v783 wiring —

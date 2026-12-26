@@ -42,7 +42,7 @@ await check('a photo is a PNG from the page, written as bytes where the user cho
   assert.equal(ok.ok, true);
   const write = calls.find((c) => Array.isArray(c) && c[0] === 'write');
   assert.ok(Buffer.isBuffer(write[2]) && write[2].equals(png));
-  assert.match(calls.find((c) => Array.isArray(c) && c[0] === 'dialog')[1].defaultPath, /^neurocause-habitat-.*\.png$/);
+  assert.match(calls.find((c) => Array.isArray(c) && c[0] === 'dialog')[1].defaultPath, /^neurofly-habitat-.*\.png$/);
   for (const bad of ['plain text', 'data:image/jpeg;base64,AAAA', `data:image/png;base64,${Buffer.from('not a png at all, really').toString('base64')}`, null]) {
     const r = await fixture().save('photo', bad);
     assert.deepEqual(r, { ok: false, reason: 'not-a-png' });

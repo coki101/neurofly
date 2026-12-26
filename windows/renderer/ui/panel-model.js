@@ -140,8 +140,8 @@ export const modelPanel = {
         ...Object.values(LITERATURE).map((l) => h('li', {}, link(l.doi, l.cite)))));
 
     const about = card(t('About'), {},
-      kv([[t('Version'), MODEL_VERSION], [t('Code'), 'PolyForm Noncommercial 1.0.0'], [t('FlyWire data'), 'CC BY-NC 4.0'], [t('MaleCNS data'), 'CC BY 4.0'], [t('BANC data'), 'CC BY 4.0'], [t('Website'), 'neuro-cause.com']]),
-      h('p', { class: 'note' }, t('Because the FlyWire data are licensed for non-commercial use, NeuroCause is free and carries no advertising.')),
+      kv([[t('Version'), MODEL_VERSION], [t('Code'), 'PolyForm Noncommercial 1.0.0'], [t('FlyWire data'), 'CC BY-NC 4.0'], [t('MaleCNS data'), 'CC BY 4.0'], [t('BANC data'), 'CC BY 4.0'], [t('Website'), 'neurofly.onrender.com'], [t('Original project'), 'NeuroCause']]),
+      h('p', { class: 'note' }, t('NeuroFly is an independent non-commercial fork of NeuroCause. Original code and neural data licences and attribution are preserved.')),
       h('p', { class: 'note' }, t('Supporters of the lab may be invited to try pre-releases before they are public.'), ' ',
         link('https://neuro-cause.com/#support', t('Support NeuroCause'))));
 

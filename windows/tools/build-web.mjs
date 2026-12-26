@@ -88,7 +88,8 @@ for (const m of [...modules].sort()) {
 put(path.join(WIN, 'renderer', 'neurofly.css'), 'renderer/neurofly.css', 'other');
 // The Android app shows this instead of the Studio on a WebView too old for it.
 put(path.join(WIN, 'renderer', 'platform', 'webview-update.html'), 'webview-update.html', 'other');
-for (const f of ['neurocause-symbol.svg', 'neurocause-logo.svg']) put(path.join(WIN, 'assets', 'brand', f), `assets/brand/${f}`, 'other');
+for (const f of ['neurofly-symbol.svg', 'neurofly-logo.svg', 'neurofly-logo.png', 'neurofly-icon.png', 'favicon-32.png']) put(path.join(WIN, 'assets', 'brand', f), `assets/brand/${f}`, 'other');
+put(path.join(WIN, 'assets', 'brand', 'neurofly-app-icon.ico'), 'favicon.ico', 'other');
 // Licence texts, readable in the app (Licences and data sources): the
 // Android app's third-party notice (Capacitor, AndroidX, Cordova framework,
 // three.js) replaces the desktop one (three.js, Electron).
@@ -128,7 +129,8 @@ const csp = "default-src 'none'; script-src 'self'; worker-src 'self'; connect-s
 const index = html
   .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, `<meta http-equiv="Content-Security-Policy" content="${csp}">`)
   .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">\n<meta name="theme-color" content="#080C0D">\n<meta name="color-scheme" content="dark">\n<meta name="format-detection" content="telephone=no">')
-  .replace('Loading the connectome…</div>', 'Starting NeuroCause…</div>')
+  .replace('Loading the connectome…</div>', 'Starting NeuroFly…</div>')
+  .replaceAll('href="../assets/brand/', 'href="./assets/brand/')
   .replace('href="./neurofly.css"', 'href="./renderer/neurofly.css"')
   .replace('src="./app.js"', 'src="./renderer/platform/web-bootstrap.js"');
 if (!index.includes('./renderer/platform/web-bootstrap.js') || !index.includes('./renderer/neurofly.css') || !index.includes(csp)) {

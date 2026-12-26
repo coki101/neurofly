@@ -1,4 +1,4 @@
-// app.js — the NeuroCause page: boots the data, starts the simulation thread, and
+// app.js — the NeuroFly page: boots the data, starts the simulation thread, and
 // draws what it reports. Everything that simulates lives in the workers
 // (sim-worker.js for the live fly, lab-worker.js for experiments); this page
 // renders the terrarium and the connectome, hosts the panels, and turns the
@@ -321,7 +321,7 @@ const panels = [livePanel, stimulatePanel, circuitPanel, experimentsPanel, senti
   client.command('pause', { paused: false });
   setTimeout(() => document.getElementById('boot').classList.add('done'), 250);
   setTimeout(() => document.getElementById('boot').remove(), 900);
-  console.info(`NeuroCause: ${data.circuit.neurons.length} brain neurons, ${data.locomotor?.neurons?.length ?? 0} nerve-cord neurons; simulation in a worker at 120 Hz`);
+  console.info(`NeuroFly: ${data.circuit.neurons.length} brain neurons, ${data.locomotor?.neurons?.length ?? 0} nerve-cord neurons; simulation in a worker at 120 Hz`);
 
   // language switch rebuilds the interface in place; the simulation continues
   ctx.relabel = (lang) => {

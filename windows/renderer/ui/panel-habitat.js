@@ -284,7 +284,7 @@ export const habitatPanel = {
         if (!url) return;
         if (ctx.api?.savePhoto) ctx.save('savePhoto', url, t('Photo saved.'));
         else {
-          const a = h('a', { href: url, download: `NeuroCause-${fly.name}.png` });
+          const a = h('a', { href: url, download: `NeuroFly-${fly.name}.png` });
           a.click();
         }
       } }, icon('camera', 17));
@@ -668,7 +668,7 @@ export const habitatPanel = {
     }
     const exportBtn = h('button', { type: 'button', class: 'btn small ghost', onclick: () => {
       const url = URL.createObjectURL(new Blob([JSON.stringify(game.state, null, 2)], { type: 'application/json' }));
-      const a = h('a', { href: url, download: 'NeuroCause-Habitat.json' });
+      const a = h('a', { href: url, download: 'NeuroFly-Habitat.json' });
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } }, icon('download', 14), t('Export save'));

@@ -6,12 +6,12 @@ import { randomUUID } from 'node:crypto';
 
 export const MAX_RECORDING_BYTES = 64 * 1024 * 1024;
 const EXPORTS = {
-  recording: { title: 'Aufzeichnung speichern', stem: 'neurocause', name: 'CSV', extension: 'csv', maxBytes: MAX_RECORDING_BYTES },
-  experiment: { title: 'Versuchspaket speichern', stem: 'neurocause-experiment', name: 'NeuroCause Versuchspaket (JSON)', extension: 'json', maxBytes: MAX_RECORDING_BYTES },
-  learning: { title: 'Lernspur speichern', stem: 'neurocause-learning', name: 'CSV', extension: 'csv', maxBytes: MAX_RECORDING_BYTES },
-  manifest: { title: 'Versuchsmanifest speichern', stem: 'neurocause-manifest', name: 'JSON', extension: 'json', maxBytes: 1024 * 1024 },
-  snapshot: { title: 'Snapshot speichern', stem: 'neurocause', name: 'PNG-Bild', extension: 'png' },
-  photo: { title: 'Foto speichern', stem: 'neurocause-habitat', name: 'PNG-Bild', extension: 'png', maxBytes: 16 * 1024 * 1024 },
+  recording: { title: 'Aufzeichnung speichern', stem: 'neurofly', name: 'CSV', extension: 'csv', maxBytes: MAX_RECORDING_BYTES },
+  experiment: { title: 'Versuchspaket speichern', stem: 'neurofly-experiment', name: 'NeuroFly Versuchspaket (JSON)', extension: 'json', maxBytes: MAX_RECORDING_BYTES },
+  learning: { title: 'Lernspur speichern', stem: 'neurofly-learning', name: 'CSV', extension: 'csv', maxBytes: MAX_RECORDING_BYTES },
+  manifest: { title: 'Versuchsmanifest speichern', stem: 'neurofly-manifest', name: 'JSON', extension: 'json', maxBytes: 1024 * 1024 },
+  snapshot: { title: 'Snapshot speichern', stem: 'neurofly', name: 'PNG-Bild', extension: 'png' },
+  photo: { title: 'Foto speichern', stem: 'neurofly-habitat', name: 'PNG-Bild', extension: 'png', maxBytes: 16 * 1024 * 1024 },
 };
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);

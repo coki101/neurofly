@@ -3,7 +3,7 @@
 const overlay = document.getElementById('boot');
 const line = document.getElementById('bootLine');
 const bar = document.getElementById('bootBar');
-line.textContent = 'Starting NeuroCause…';
+line.textContent = 'Starting NeuroFly…';
 bar.style.width = '5%';
 let expired = false;
 const timeout = setTimeout(() => {
@@ -25,6 +25,6 @@ import('../app.js').then(() => {
   if (expired) { overlay.classList.remove('failed'); document.getElementById('bootRetry')?.remove(); }
 }).catch((error) => {
   clearTimeout(timeout);
-  console.error('NeuroCause bootstrap:', error);
-  showFailure(`Could not load NeuroCause: ${error?.message ?? error}`);
+  console.error('NeuroFly bootstrap:', error);
+  showFailure(`Could not load NeuroFly: ${error?.message ?? error}`);
 });

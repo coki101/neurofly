@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="96" viewBox="0 0 432 96" role="img" aria-labelledby="title">
+  <title id="title">NeuroFly</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#14251F"/><stop offset="1" stop-color="#071010"/></linearGradient>
+    <linearGradient id="signal" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ACFFBD"/><stop offset=".40" stop-color="#35FF71"/><stop offset="1" stop-color="#00DA42"/></linearGradient>
+  </defs>
+  <g transform="translate(0 6) scale(.65625)">
+    <rect x="3" y="3" width="122" height="122" rx="25" fill="url(#tile)" stroke="#2C4938" stroke-width="2"/>
+    <path d="M22 91V37L60 91V37" fill="none" stroke="#F1F6F2" stroke-width="11" stroke-linecap="square" stroke-linejoin="bevel"/>
+    <path d="M80 91V37H106M80 62H101" fill="none" stroke="url(#signal)" stroke-width="11" stroke-linecap="square" stroke-linejoin="bevel"/>
+    <path d="M16 19h12M16 19v12M112 109h-12M112 109V97" fill="none" stroke="#4AFF77" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- Custom outlined geometric lettering: no external font or raster dependency. -->
+  <g fill="none" stroke="#F1F6F2" stroke-width="6.4" stroke-linecap="square" stroke-linejoin="round">
+    <path d="M101 68V28L131 68V28"/>
+    <path d="M171 28H143V68H171M143 48H165"/>
+    <path d="M184 28V54Q184 68 199 68Q214 68 214 54V28"/>
+    <path d="M228 68V28H247Q258 28 258 39Q258 49 247 49H228M245 49L259 68"/>
+    <path d="M286 28Q271 28 271 40V56Q271 68 286 68Q301 68 301 56V40Q301 28 286 28Z"/>
+  </g>
+  <g fill="none" stroke="url(#signal)" stroke-width="6.4" stroke-linecap="square" stroke-linejoin="round">
+    <path d="M315 68V28H343M315 48H337"/>
+    <path d="M355 28V68H382"/>
+    <path d="M392 28L407 48L422 28M407 48V68"/>
+  </g>
+</svg>

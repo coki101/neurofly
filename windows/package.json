@@ -1,7 +1,8 @@
 {
   "name": "neurocause",
   "version": "2.5.0",
-  "description": "NeuroCause — in-silico experiments on measured nervous systems; first model: a fruit fly on the FlyWire brain and a MaleCNS walking circuit",
+  "productName": "NeuroFly",
+  "description": "NeuroFly — in-silico experiments on measured nervous systems; first model: a fruit fly on the FlyWire brain and a MaleCNS walking circuit",
   "main": "main.js",
   "type": "module",
   "scripts": {

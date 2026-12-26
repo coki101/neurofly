@@ -186,7 +186,7 @@ export async function composePhoto({ imageUrl, title, lines = [], footer = '' })
     g.fillStyle = '#8ea39d';
     g.fillText(footer, pad, y + Math.round(23 * unit));
   }
-  const logo = await loadImage(new URL('../../assets/brand/neurocause-logo.svg', import.meta.url).href);
+  const logo = await loadImage(new URL('../../assets/brand/neurofly-logo.svg', import.meta.url).href);
   if (logo) {
     const lh = Math.round(28 * unit), lw = Math.round(lh * (logo.width / logo.height || 5.3));
     g.globalAlpha = 0.92;
