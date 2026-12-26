@@ -1,11 +1,11 @@
 // The sole owner-controlled contract/social configuration. Never populate with
 // a third-party token or an unverified profile. A blank launch is intentional.
 export const siteConfig = Object.freeze({
-  contractAddress: "5giXJfZNGgz3VAi4LDzWvPWXF8cPZ8pAwt9yoPsypump",
-  ticker: "FLY",
+  contractAddress: "   ",
+  ticker: "   ",
   // Optional absolute HTTPS link to the exact announced Solana CA on Pump.fun or Jupiter.
-  buyUrl: null,
-  officialX: null,
+  buyUrl: "    ",
+  officialX: "    ",
 });
 
 const ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
