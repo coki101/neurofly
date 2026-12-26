@@ -2,10 +2,10 @@
 // a third-party token or an unverified profile. A blank launch is intentional.
 export const siteConfig = Object.freeze({
   contractAddress: "   ",
-  ticker: "   ",
+  ticker: "FLY",
   // Optional absolute HTTPS link to the exact announced Solana CA on Pump.fun or Jupiter.
   buyUrl: "    ",
-  officialX: "    ",
+  officialX: "https://x.com/NeuroFly_",
 });
 
 const ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
