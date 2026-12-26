@@ -4,7 +4,7 @@ export const siteConfig = Object.freeze({
   contractAddress: "AYk339MSMFcT2qexFHuig4VYXuKDoFWpaKazoLkzpump",
   ticker: "NFLY",
   // Optional absolute HTTPS link to the exact announced Solana CA on Pump.fun or Jupiter.
-  buyUrl: "https://pump.fun/coin/AYk339MSMFcT2qexFHuig4VYXuKDoFWpaKazoLkzpump?highlight_callout=9ae3fe73-5be4-42f4-bfcf-71fce190d047 ",
+  buyUrl: "https://pump.fun/coin/AYk339MSMFcT2qexFHuig4VYXuKDoFWpaKazoLkzpump?highlight_callout=9ae3fe73-5be4-42f4-bfcf-71fce190d047",
   officialX: "https://x.com/NeuroFly_",
 });
 
