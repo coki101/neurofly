@@ -1,0 +1,12 @@
+/* NeuroFly landing-only design tokens. Not imported by the simulator. */
+:root {
+  --nf-background:#080c0d; --nf-electric:#00ff41; --nf-neural:#56c8ff;
+  --nf-text:#f5f7fa; --nf-muted:#94a3a8; --nf-surface:#0b1716;
+  --nf-line:#356d60; --nf-line-bright:#55e8bd;
+  --nf-title-font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --nf-body-font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --nf-radius:12px; --nf-radius-small:8px;
+  --nf-glow:0 0 25px rgb(0 255 65 / 18%);
+  --nf-gutter:clamp(16px,3vw,48px);
+  --nf-motion-fast:180ms; --nf-motion-slow:5s;
+}

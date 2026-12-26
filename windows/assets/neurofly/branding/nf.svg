@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">NeuroFly NF</title>
+  <rect x="3" y="3" width="122" height="122" rx="22" fill="#080C0D" stroke="#00D9AD" stroke-width="2.5"/>
+  <path fill="#F5F7FA" d="M19 93V35h12l29 39V35h13v58H61L32 54v39z"/>
+  <path fill="#00FF41" d="M81 35h31v13H94v12h16v13H94v20H81z"/>
+</svg>
