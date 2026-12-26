@@ -1,10 +1,10 @@
 // The sole owner-controlled contract/social configuration. Never populate with
 // a third-party token or an unverified profile. A blank launch is intentional.
 export const siteConfig = Object.freeze({
-  contractAddress: "",
+  contractAddress: "AYk339MSMFcT2qexFHuig4VYXuKDoFWpaKazoLkzpump",
   ticker: "NFLY",
   // Optional absolute HTTPS link to the exact announced Solana CA on Pump.fun or Jupiter.
-  buyUrl: " ",
+  buyUrl: "https://pump.fun/coin/AYk339MSMFcT2qexFHuig4VYXuKDoFWpaKazoLkzpump?highlight_callout=9ae3fe73-5be4-42f4-bfcf-71fce190d047 ",
   officialX: "https://x.com/NeuroFly_",
 });
 
