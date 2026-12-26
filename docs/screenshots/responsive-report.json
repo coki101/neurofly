@@ -1,0 +1,101 @@
+[
+  {
+    "width": 360,
+    "height": 800,
+    "pageHeight": 2391,
+    "heroHeight": 678,
+    "scrollWidth": 360,
+    "images": 12,
+    "failed": 0,
+    "appRequests": 0,
+    "textOverflow": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "pageHeight": 2377,
+    "heroHeight": 663,
+    "scrollWidth": 390,
+    "images": 12,
+    "failed": 0,
+    "appRequests": 0,
+    "textOverflow": 0
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "pageHeight": 2399,
+    "heroHeight": 676,
+    "scrollWidth": 430,
+    "images": 12,
+    "failed": 0,
+    "appRequests": 0,
+    "textOverflow": 0
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "pageHeight": 2912,
+    "heroHeight": 866,
+    "scrollWidth": 768,
+    "images": 12,
+    "failed": 0,
+    "appRequests": 0,
+    "textOverflow": 0
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "pageHeight": 1895,
+    "heroHeight": 652,
+    "scrollWidth": 1280,
+    "images": 12,
+    "failed": 0,
+    "appRequests": 0,
+    "textOverflow": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "pageHeight": 2203,
+    "heroHeight": 832,
+    "scrollWidth": 1440,
+    "images": 12,
+    "failed": 0,
+    "appRequests": 0,
+    "textOverflow": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "pageHeight": 2747,
+    "heroHeight": 1000,
+    "scrollWidth": 1920,
+    "images": 12,
+    "failed": 0,
+    "appRequests": 0,
+    "textOverflow": 0
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "pageHeight": 3253,
+    "heroHeight": 1338,
+    "scrollWidth": 2560,
+    "images": 12,
+    "failed": 0,
+    "appRequests": 0,
+    "textOverflow": 0
+  },
+  {
+    "width": 3840,
+    "height": 2160,
+    "pageHeight": 4103,
+    "heroHeight": 2030,
+    "scrollWidth": 3840,
+    "images": 12,
+    "failed": 0,
+    "appRequests": 0,
+    "textOverflow": 0
+  }
+]

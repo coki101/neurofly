@@ -1,0 +1,6 @@
+/* Only injected into the public web build; original renderer/native unchanged. */
+.landing-home { display:block; text-decoration:none; border-radius:5px; }
+.landing-home:hover { filter:brightness(1.25); }
+.landing-home:focus-visible { outline:2px solid #00ff41; }
+.boot-home { color:#b5d7c8; text-decoration:none; font-size:12px; padding:8px; border-radius:6px; }
+.boot-home:hover { color:#00ff41; }

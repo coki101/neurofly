@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="804" height="144" viewBox="0 0 804 144" role="img" aria-labelledby="title">
+  <title id="title">NeuroFly</title>
+  <g transform="translate(7 8)">
+    <rect x="3" y="3" width="122" height="122" rx="22" fill="#080C0D" stroke="#00D9AD" stroke-width="2.5"/>
+    <path fill="#F5F7FA" d="M19 93V35h12l29 39V35h13v58H61L32 54v39z"/>
+    <path fill="#00FF41" d="M81 35h31v13H94v12h16v13H94v20H81z"/>
+  </g>
+  <!-- Hand-drawn geometric glyph outlines; independent of installed fonts. -->
+  <g fill="#F5F7FA">
+    <path d="M161 104V40h15l45 44V40h17v64h-15l-45-44v44z"/>
+    <path d="M250 40h67v14h-50v11h45v14h-45v11h50v14h-67z"/>
+    <path d="M329 40h17v41q0 9 10 9h27q10 0 10-9V40h17v42q0 22-24 22h-33q-24 0-24-22z"/>
+    <path fill-rule="evenodd" d="M422 40h57q21 0 21 20 0 15-12 19l17 25h-20l-16-23h-30v23h-17zm17 14v13h39q5 0 5-6t-5-7z"/>
+    <path fill-rule="evenodd" d="M512 61q0-21 25-21h32q25 0 25 21v22q0 21-25 21h-32q-25 0-25-21zm17 1v20q0 8 9 8h30q9 0 9-8V62q0-8-9-8h-30q-9 0-9 8z"/>
+  </g>
+  <g fill="#00FF41">
+    <path d="M606 40h55v14h-38v13h34v14h-34v23h-17z"/>
+    <path d="M671 40h17v50h40v14h-57z"/>
+    <path d="M735 40h20l17 25 17-25h20l-29 40v24h-17V80z" transform="translate(-11 0)"/>
+  </g>
+</svg>

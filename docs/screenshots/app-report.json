@@ -1,0 +1,43 @@
+{
+  "first": {
+    "data": 7270,
+    "edges": 784219,
+    "model": "mixed",
+    "bootTimings": {
+      "script": 538,
+      "terms": 539,
+      "data": 3164,
+      "worker": 4429,
+      "views": 5187,
+      "initialSnapshot": 5333,
+      "settled": 5429,
+      "resized": 5815,
+      "layout": 5855,
+      "warm": 12055,
+      "interface": 12056,
+      "firstFrame": 12123
+    }
+  },
+  "reload": {
+    "data": 7270,
+    "edges": 784219,
+    "model": "mixed",
+    "bootTimings": {
+      "script": 4508,
+      "terms": 4508,
+      "data": 7170,
+      "worker": 8046,
+      "views": 9227,
+      "initialSnapshot": 9331,
+      "settled": 9399,
+      "resized": 9605,
+      "layout": 9632,
+      "warm": 10017,
+      "interface": 10017,
+      "firstFrame": 10047
+    }
+  },
+  "issues": [],
+  "connectomeManifestRequested": true,
+  "homeNavigation": true
+}

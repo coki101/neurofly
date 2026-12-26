@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" width="260" height="100">
+<title>Illustrative Drosophila wing effect</title>
+<defs><linearGradient id="w"><stop stop-color="#56c8ff" stop-opacity=".25"/><stop offset=".45" stop-color="#d7f7ff" stop-opacity=".12"/><stop offset="1" stop-color="#00ff41" stop-opacity=".05"/></linearGradient></defs>
+<path d="M6 80Q68 3 184 7Q239 8 252 30Q238 53 187 66Q92 95 6 80Z" fill="url(#w)" stroke="#bce8f8" stroke-opacity=".7" stroke-width="1.5"/>
+<g fill="none" stroke="#bce8f8" stroke-opacity=".4"><path d="M6 80Q83 34 251 30M10 80Q96 17 194 10M9 80Q99 70 241 41M76 46L111 64M129 25L163 47M170 44L187 65M48 68L83 79"/></g>
+</svg>

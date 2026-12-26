@@ -38,8 +38,10 @@
     "oneanimaltest": "node test/oneanimaltest.js",
     "test:models": "node test/run-models.mjs",
     "webtest": "node test/sha256test.js && node test/webbuildtest.mjs",
-    "web:build": "node tools/build-web.mjs",
-    "web:serve": "node tools/serve-web.mjs"
+    "web:build": "node tools/build-platform.mjs",
+    "web:serve": "node tools/serve-web.mjs",
+    "web:build:studio": "node tools/build-web.mjs",
+    "landing:test": "node test/landing-platform-test.mjs"
   },
   "license": "PolyForm-Noncommercial-1.0.0",
   "author": "NeuroCause <contact@neuro-cause.com>",

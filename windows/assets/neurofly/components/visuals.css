@@ -1,0 +1,28 @@
+/* Opt-in visual layers. No animation depends on WebGL or remote requests. */
+.nf-scene { position:relative; isolation:isolate; overflow:hidden; background:var(--nf-background,#080c0d); }
+.nf-scene > picture, .nf-scene .nf-layer { position:absolute; inset:0; pointer-events:none; }
+.nf-scene picture img,.nf-layer img { width:100%;height:100%;object-fit:cover;display:block; }
+.nf-scene [data-nf-parallax] { transform:translate3d(calc(var(--nf-x,0)*var(--nf-depth,6px)),calc(var(--nf-y,0)*var(--nf-depth,6px)),0); transition:transform 180ms ease-out; }
+.nf-scene .nf-layer--neural { inset:2% 2% 40% 43%; --nf-depth:14px; opacity:.9; }
+.nf-scene .nf-layer--fly { inset:33% 0 0 42%; --nf-depth:8px; }
+.nf-scene .nf-layer--neural img,.nf-scene .nf-layer--fly img { object-fit:contain; }
+.nf-scene .nf-layer--neural img { animation:nf-synapse 5s ease-in-out infinite; }
+.nf-scene .nf-layer--fly img { animation:nf-breathe 6s ease-in-out infinite; transform-origin:55% 83%; }
+.nf-particle { position:absolute;width:3px;height:3px;border-radius:50%;background:#56c8ff;box-shadow:0 0 10px #00ff41;animation:nf-float 8s ease-in-out infinite;pointer-events:none; }
+.nf-node { transform-box:fill-box;transform-origin:center;animation:nf-synapse 3s ease-in-out infinite;animation-delay:calc(var(--nf-index,0)*.35s); }
+.nf-axon { stroke-dasharray:12 22; animation:nf-impulse 2.8s linear infinite; }
+.nf-wing { transform-box:fill-box;transform-origin:10% 85%;animation:nf-wingbeat 140ms ease-in-out infinite alternate; }
+.nf-hologram { animation:nf-hologram 4s ease-in-out infinite; }
+@keyframes nf-synapse { 0%,100% { opacity:.78;filter:brightness(.94); } 50% { opacity:1;filter:brightness(1.15); } }
+@keyframes nf-breathe { 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-3px) rotate(.3deg); } }
+@keyframes nf-float { 0%,100% { opacity:0;transform:translate(0,12px); } 45% { opacity:.8;transform:translate(6px,-18px); } }
+@keyframes nf-impulse { to { stroke-dashoffset:-68; } }
+@keyframes nf-wingbeat { from { transform:rotate(-4deg) scaleY(.95); } to { transform:rotate(8deg) scaleY(1.03); } }
+@keyframes nf-hologram { 0%,100% {opacity:.85} 50% {opacity:1} }
+@media(max-width:720px) {
+  .nf-scene .nf-layer--neural {inset:1% -10% 43% 29%}
+  .nf-scene .nf-layer--fly {inset:39% -7% 0 15%}
+}
+@media (prefers-reduced-motion:reduce) {
+  .nf-scene *, .nf-scene *::before,.nf-scene *::after,.nf-node,.nf-axon,.nf-wing,.nf-hologram,.nf-particle {animation:none!important;transition:none!important;transform:none!important}
+}
